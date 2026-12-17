@@ -7,3 +7,4 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ### Added
 
 - Next.js bindings for `@bivrotha/sdk`: `BivrothaNext`, `anonymousIdFrom`, server-side `loadFlags`, `serverFlags`, `serverFlag`; re-exports `@bivrotha/react`.
+- Pages Router route tracking: `usePagesRouterTracking(useRouter())`, or `<BivrothaNext router>`.
