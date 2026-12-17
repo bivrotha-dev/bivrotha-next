@@ -5,4 +5,5 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 ## [0.1.0] - 2026-12-17
 
 ### Added
+
 - Next.js bindings for `@bivrotha/sdk`: `BivrothaNext`, `anonymousIdFrom`, server-side `loadFlags`, `serverFlags`, `serverFlag`; re-exports `@bivrotha/react`.

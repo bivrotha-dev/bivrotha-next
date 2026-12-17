@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
 import { evaluate } from "@bivrotha/sdk/flags";
+import { describe, expect, it, vi } from "vitest";
 import { anonymousIdFrom, serverFlag, serverFlags } from "../src/server";
 
 const flag = {

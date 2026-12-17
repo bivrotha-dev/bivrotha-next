@@ -16,7 +16,13 @@ import { cookiemonGate } from "@bivrotha/sdk";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <BivrothaNext options={{ propertyKey: process.env.NEXT_PUBLIC_BIVROTHA_KEY!, consent: cookiemonGate(), storage: "cookie" }}>
+    <BivrothaNext
+      options={{
+        propertyKey: process.env.NEXT_PUBLIC_BIVROTHA_KEY!,
+        consent: cookiemonGate(),
+        storage: "cookie",
+      }}
+    >
       {children}
     </BivrothaNext>
   );
@@ -35,8 +41,8 @@ import { anonymousIdFrom, serverFlag } from "@bivrotha/next/server";
 
 const variant = await serverFlag("checkout", {
   propertyKey: process.env.NEXT_PUBLIC_BIVROTHA_KEY!,
-  origin: "https://shop.example",            // allowlisted on the property
-  subject: anonymousIdFrom(await cookies()),  // needs storage: "cookie" in the browser
+  origin: "https://shop.example", // allowlisted on the property
+  subject: anonymousIdFrom(await cookies()), // needs storage: "cookie" in the browser
   personalization: hasPersonalizationConsent, // from your consent record; false = defaults only
 });
 ```
