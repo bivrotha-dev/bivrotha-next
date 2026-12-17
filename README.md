@@ -51,3 +51,49 @@ Evaluation uses the same hash as the browser and the engine, so server and clien
 Exposure events are emitted by the browser SDK when the client reads the flag.
 
 Full reference: `@bivrotha/sdk` docs (`docs/frameworks.md`).
+
+## All server helpers
+
+| Export | Returns |
+|---|---|
+| `anonymousIdFrom(cookies, name?)` | the visitor's anonymous id from the `bvr_aid` cookie (Next `cookies()`, a cookie header string, or nothing) |
+| `loadFlags(options)` | the property's flag document, cached by Next for `revalidate` seconds (default 30) |
+| `serverFlags(options)` | every flag's variant for the subject |
+| `serverFlag(key, { ...options, fallback? })` | one variant; `fallback` when the flag is unknown or the document cannot be loaded |
+
+The cookie exists only with `storage: "cookie"` and after analytics consent, so a missing id means
+"no consent yet": render the fallback and let the client take over.
+
+## Middleware and edge runtime
+
+The server entry uses only `fetch` and plain JavaScript, so it runs in middleware and the edge
+runtime:
+
+```ts
+// middleware.ts
+import { NextResponse, type NextRequest } from "next/server";
+import { anonymousIdFrom, serverFlag } from "@bivrotha/next/server";
+
+export async function middleware(req: NextRequest) {
+  const variant = await serverFlag("pricing_page", {
+    propertyKey: process.env.NEXT_PUBLIC_BIVROTHA_KEY!,
+    origin: req.nextUrl.origin,
+    subject: anonymousIdFrom(req.headers.get("cookie")),
+    personalization: req.cookies.get("consent_personalization")?.value === "1",
+  });
+  if (variant !== "new") return NextResponse.next();
+  return NextResponse.rewrite(new URL("/pricing-new", req.url));
+}
+```
+
+## Consent
+
+Pass your consent management platform (CMP) to `options.consent` as in any `@bivrotha/sdk` setup:
+a window global name, an adapter from `@bivrotha/sdk/consent`, or your own gate. On the server,
+`personalization` must come from your own consent record; the SDK never guesses it.
+
+## Links
+
+[frameworks guide](https://github.com/bivrotha-dev/bivrotha-js/blob/main/docs/frameworks.md) ·
+[flags](https://bivrotha.com/docs/flags) · [SDK matrix](https://bivrotha.com/docs/sdks) ·
+[known issues](https://bivrotha.com/docs/known-issues) · [CHANGELOG.md](CHANGELOG.md)
