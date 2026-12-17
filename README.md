@@ -54,12 +54,12 @@ Full reference: `@bivrotha/sdk` docs (`docs/frameworks.md`).
 
 ## All server helpers
 
-| Export | Returns |
-|---|---|
-| `anonymousIdFrom(cookies, name?)` | the visitor's anonymous id from the `bvr_aid` cookie (Next `cookies()`, a cookie header string, or nothing) |
-| `loadFlags(options)` | the property's flag document, cached by Next for `revalidate` seconds (default 30) |
-| `serverFlags(options)` | every flag's variant for the subject |
-| `serverFlag(key, { ...options, fallback? })` | one variant; `fallback` when the flag is unknown or the document cannot be loaded |
+| Export                                       | Returns                                                                                                     |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `anonymousIdFrom(cookies, name?)`            | the visitor's anonymous id from the `bvr_aid` cookie (Next `cookies()`, a cookie header string, or nothing) |
+| `loadFlags(options)`                         | the property's flag document, cached by Next for `revalidate` seconds (default 30)                          |
+| `serverFlags(options)`                       | every flag's variant for the subject                                                                        |
+| `serverFlag(key, { ...options, fallback? })` | one variant; `fallback` when the flag is unknown or the document cannot be loaded                           |
 
 The cookie exists only with `storage: "cookie"` and after analytics consent, so a missing id means
 "no consent yet": render the fallback and let the client take over.
