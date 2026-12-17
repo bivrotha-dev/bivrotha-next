@@ -12,14 +12,14 @@ npm install @bivrotha/next @bivrotha/sdk @bivrotha/react
 // app/providers.tsx
 "use client";
 import { BivrothaNext } from "@bivrotha/next/client";
-import { cookiemonGate } from "@bivrotha/sdk";
+import { cmpGate } from "@bivrotha/sdk";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <BivrothaNext
       options={{
         propertyKey: process.env.NEXT_PUBLIC_BIVROTHA_KEY!,
-        consent: cookiemonGate(),
+        consent: cmpGate("MyCmp"),
         storage: "cookie",
       }}
     >
