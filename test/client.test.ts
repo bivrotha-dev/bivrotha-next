@@ -2,7 +2,12 @@ import type { Instance } from "@bivrotha/sdk";
 import { act, createElement } from "react";
 import { createRoot } from "react-dom/client";
 import { describe, expect, it, vi } from "vitest";
-import { BivrothaNext, type PagesRouterLike, usePagesRouterTracking } from "../src/client";
+import {
+  BivrothaNext,
+  type PagesRouterLike,
+  useLookalike,
+  usePagesRouterTracking,
+} from "../src/client";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -82,5 +87,11 @@ describe("Pages Router tracking", () => {
     expect(div.innerHTML).toBe("<span>hi</span>");
     expect(track).toHaveBeenCalledWith("page_view", expect.objectContaining({ path: "/a" }));
     await act(async () => root.unmount());
+  });
+});
+
+describe("re-exports", () => {
+  it("exposes the React lookalike hook", () => {
+    expect(typeof useLookalike).toBe("function");
   });
 });
