@@ -4,6 +4,10 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+
+- `consentFrom(cookies, name = "bvr_consent")` in `@bivrotha/next/server` returns the purposes the visitor granted (`Purpose[]`), read from the cookie the browser SDK writes with `consentCookie: true`; `[]` when there is none.
+
 ## [0.4.0] - 2026-12-18
 
 ### Added
