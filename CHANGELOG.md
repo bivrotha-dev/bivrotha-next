@@ -4,6 +4,10 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Added
+
+- `consentFrom(cookies, name = "bvr_consent")` in `@bivrotha/next/server` returns the purposes the visitor granted (`Purpose[]`), read from the cookie the browser SDK writes with `consentCookie: true`; `[]` when there is none.
+
 ### Changed
 
 - Breaking install: `@bivrotha/sdk` and `@bivrotha/react` are now peer dependencies (`>=0.4.0 <1`), no longer dependencies, so your app and

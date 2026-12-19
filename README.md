@@ -39,13 +39,13 @@ hooks from `@bivrotha/react` (`useFlag`, `useProfile`, `useRecommendations`, `us
 
 ```ts
 import { cookies } from "next/headers";
-import { anonymousIdFrom, serverFlag } from "@bivrotha/next/server";
+import { anonymousIdFrom, consentFrom, serverFlag } from "@bivrotha/next/server";
 
 const variant = await serverFlag("checkout", {
   propertyKey: process.env.NEXT_PUBLIC_BIVROTHA_KEY!,
   origin: "https://shop.example", // allowlisted on the property
   subject: anonymousIdFrom(await cookies()), // needs storage: "cookie" in the browser
-  personalization: hasPersonalizationConsent, // from your consent record; false = defaults only
+  personalization: consentFrom(await cookies()).includes("personalization"), // browser: consentCookie: true; false = defaults only
 });
 ```
 
@@ -59,6 +59,7 @@ Full reference: `@bivrotha/sdk` docs (`docs/frameworks.md`).
 | Export                                       | Returns                                                                                                     |
 | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | `anonymousIdFrom(cookies, name?)`            | the visitor's anonymous id from the `bvr_aid` cookie (Next `cookies()`, a cookie header string, or nothing) |
+| `consentFrom(cookies, name?)`                | the purposes the visitor granted, from the `bvr_consent` cookie (`init({ consentCookie: true })` in the browser), as `Purpose[]`; `[]` without it |
 | `loadFlags(options)`                         | the property's flag document, cached by Next for `revalidate` seconds (default 30)                          |
 | `serverFlags(options)`                       | every flag's variant for the subject                                                                        |
 | `serverFlag(key, { ...options, fallback? })` | one variant; `fallback` when the flag is unknown or the document cannot be loaded                           |
