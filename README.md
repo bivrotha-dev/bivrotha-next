@@ -92,6 +92,11 @@ Pass your consent management platform (CMP) to `options.consent` as in any `@biv
 a window global name, an adapter from `@bivrotha/sdk/consent`, or your own gate. On the server,
 `personalization` must come from your own consent record; the SDK never guesses it.
 
+## Test mode
+
+`NEXT_PUBLIC_BIVROTHA_TEST=1` puts the browser SDK of `<BivrothaNext>` in test mode (the `test` option;
+an explicit `options.test` wins). See [Test mode and sandboxes](https://bivrotha.com/docs/guides/test-mode).
+
 ## Links
 
 [frameworks guide](https://github.com/bivrotha-dev/bivrotha-js/blob/main/docs/frameworks.md) ·

@@ -3,7 +3,10 @@
 import { BivrothaProvider, type ProviderProps, useBivrotha } from "@bivrotha/react";
 import { createElement, Fragment, type ReactNode, useEffect } from "react";
 
+import { withPublicTest } from "./test-mode";
+
 export * from "@bivrotha/react";
+export { publicTest, withPublicTest } from "./test-mode";
 
 /** The part of the Pages Router (`next/router` `useRouter()`) the hook needs. */
 export interface PagesRouterLike {
@@ -54,7 +57,7 @@ export interface NextProviderProps extends ProviderProps {
  * events when `router` is passed), unless `options.autocapture` says otherwise.
  */
 export function BivrothaNext({ router, ...props }: NextProviderProps) {
-  const { options } = props;
+  const options = props.options && withPublicTest(props.options); // NEXT_PUBLIC_BIVROTHA_TEST
   const inner = router ? createElement(PagesTracker, { router }, props.children) : props.children;
   if (!options) return createElement(BivrothaProvider, props, inner);
   const pageViewsOnly = { click: false, form: false, scroll: false };
