@@ -6,6 +6,11 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ### Added
 
+- `serverBootstrap(options)` in `@bivrotha/next/server` (DX-25): the rule set and the variants decided
+  for this subject, to pass as `bootstrap: { flags }` to the provider so the first render and the
+  first `flagSync` are right with no request. All new React hooks are re-exported from
+  `@bivrotha/next/client`.
+
 - `consentFrom(cookies, name = "bvr_consent")` in `@bivrotha/next/server` returns the purposes the visitor granted (`Purpose[]`), read from the cookie the browser SDK writes with `consentCookie: true`; `[]` when there is none.
 
 ### Changed

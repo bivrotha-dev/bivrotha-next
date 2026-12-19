@@ -1,7 +1,7 @@
 // Server entry (route handlers, server components, middleware): flags evaluated on the server with
 // the same hash as the browser, so the first render matches what the client will show.
 import { canonicalPurpose, type Purpose } from "@bivrotha/sdk/core";
-import { evaluate, type Flag } from "@bivrotha/sdk/flags";
+import { evaluate, type Flag, type FlagsDocument } from "@bivrotha/sdk/flags";
 
 const DEFAULT_ENDPOINT = "https://edge.bivrotha.com";
 
@@ -91,12 +91,28 @@ export async function loadFlags(o: ServerFlagsOptions): Promise<Flag[]> {
   return ((await res.json()) as { flags?: Flag[] }).flags ?? [];
 }
 
+const variantsOf = (flags: Flag[], o: ServerFlagsOptions): Record<string, string> => {
+  const out: Record<string, string> = {};
+  for (const f of flags) out[f.key] = evaluate(f, o.subject, o.personalization, o.segments).variant;
+  return out;
+};
+
 /** Every flag's variant for the subject (no exposure events: the browser SDK emits those). */
 export async function serverFlags(o: ServerFlagsOptions): Promise<Record<string, string>> {
-  const out: Record<string, string> = {};
-  for (const f of await loadFlags(o))
-    out[f.key] = evaluate(f, o.subject, o.personalization, o.segments).variant;
-  return out;
+  return variantsOf(await loadFlags(o), o);
+}
+
+/**
+ * What to hand the browser so the first render and the first `flagSync` are right (DX-25): the rule
+ * set (evaluated in the browser, with the `$exposure` events) and the variants decided here for this
+ * subject. Pass `flags` to the provider: `init({ bootstrap: { flags } })`.
+ */
+export async function serverBootstrap(
+  o: ServerFlagsOptions,
+): Promise<{ flags: FlagsDocument; variants: Record<string, string> }> {
+  const list = await loadFlags(o);
+  const variants = variantsOf(list, o);
+  return { flags: { flags: list, variants }, variants };
 }
 
 /** One flag's variant; `fallback` when the flag is unknown or the document cannot be loaded. */
