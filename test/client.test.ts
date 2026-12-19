@@ -6,6 +6,7 @@ import {
   BivrothaNext,
   type PagesRouterLike,
   useLookalike,
+  useLookalikeScore,
   usePagesRouterTracking,
 } from "../src/client";
 
@@ -93,5 +94,6 @@ describe("Pages Router tracking", () => {
 describe("re-exports", () => {
   it("exposes the React lookalike hook", () => {
     expect(typeof useLookalike).toBe("function");
+    expect(typeof useLookalikeScore).toBe("function");
   });
 });

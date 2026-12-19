@@ -30,7 +30,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 ```
 
 `BivrothaNext` sends `page_view` on load and on every App Router and Pages Router navigation. All
-hooks from `@bivrotha/react` (`useFlag`, `useProfile`, `useRecommendations`, `useLookalike`, `useConsent`,
+hooks from `@bivrotha/react` (`useFlag`, `useProfile`, `useRecommendations`, `useLookalike`, `useLookalikeScore`, `useConsent`,
 `useTrack`) are re-exported from `@bivrotha/next/client`. Nothing runs during server rendering.
 
 ## Server: flags in server components and route handlers

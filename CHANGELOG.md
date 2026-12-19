@@ -4,9 +4,11 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-18
+
 ### Added
 
-- `useLookalike` re-exported from `@bivrotha/next/client` (see @bivrotha/react).
+- `useLookalike` and `useLookalikeScore` re-exported from `@bivrotha/next/client` (see @bivrotha/react).
 
 ## [0.3.0] - 2026-12-18
 
