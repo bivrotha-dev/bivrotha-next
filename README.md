@@ -95,7 +95,8 @@ a window global name, an adapter from `@bivrotha/sdk/consent`, or your own gate.
 ## Test mode
 
 `NEXT_PUBLIC_BIVROTHA_TEST=1` puts the browser SDK of `<BivrothaNext>` in test mode (the `test` option;
-an explicit `options.test` wins). See [Test mode and sandboxes](https://bivrotha.com/docs/guides/test-mode).
+an explicit `options.test` wins). It applies to `options`; when you pass your own `instance`, build it
+with `createInstance(withPublicTest({ propertyKey }))`. See [Test mode and sandboxes](https://bivrotha.com/docs/guides/test-mode).
 
 ## Links
 
