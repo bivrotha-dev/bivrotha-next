@@ -32,11 +32,9 @@
     "test": "vitest run",
     "build": "tsc -p tsconfig.build.json"
   },
-  "dependencies": {
-    "@bivrotha/react": "workspace:^",
-    "@bivrotha/sdk": "workspace:^"
-  },
   "peerDependencies": {
+    "@bivrotha/react": ">=0.4.0 <1",
+    "@bivrotha/sdk": ">=0.4.0 <1",
     "next": ">=14",
     "react": ">=18"
   },
@@ -47,6 +45,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",
+    "@bivrotha/react": "workspace:^",
+    "@bivrotha/sdk": "workspace:^",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "happy-dom": "catalog:",

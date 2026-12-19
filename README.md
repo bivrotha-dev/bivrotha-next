@@ -3,8 +3,10 @@
 Next.js bindings for the Bivrotha browser SDK (`@bivrotha/sdk`).
 
 ```
-npm install @bivrotha/next @bivrotha/sdk @bivrotha/react
+npm install @bivrotha/sdk @bivrotha/react @bivrotha/next
 ```
+
+`@bivrotha/sdk` and `@bivrotha/react` are peer dependencies: install them next to this package and keep one copy of each (`npm ls @bivrotha/sdk`). Formats: ESM only; source maps ship with the package. Jest needs `transformIgnorePatterns` (or `--experimental-vm-modules`) for an ESM-only package; Vitest needs nothing.
 
 ## Client: provider with route tracking
 

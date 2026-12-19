@@ -4,6 +4,18 @@ All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangel
 
 ## [Unreleased]
 
+### Changed
+
+- Breaking install: `@bivrotha/sdk` and `@bivrotha/react` are now peer dependencies (`>=0.4.0 <1`), no longer dependencies, so your app and
+  `@bivrotha/next` resolve one copy of the SDK (two copies keep separate queues and consent state; the SDK
+  now throws `two copies of @bivrotha/sdk are loaded` when it finds a second one). Install
+  them next to the binding: `npm i @bivrotha/sdk @bivrotha/react @bivrotha/next`.
+- Source maps (with sources) ship in the package.
+
+### Migration
+
+- Add `@bivrotha/sdk` and `@bivrotha/react` to your own dependencies if they are not there yet; with pnpm, `pnpm why @bivrotha/sdk` must show one version (`pnpm.overrides` forces it).
+
 ## [0.4.0] - 2026-12-18
 
 ### Added
