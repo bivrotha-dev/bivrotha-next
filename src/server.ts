@@ -105,7 +105,8 @@ export async function serverFlags(o: ServerFlagsOptions): Promise<Record<string,
 /**
  * What to hand the browser so the first render and the first `flagSync` are right (DX-25): the rule
  * set (evaluated in the browser, with the `$exposure` events) and the variants decided here for this
- * subject. Pass `flags` to the provider: `init({ bootstrap: { flags } })`.
+ * subject. Pass `flags` to the provider: `init({ bootstrap: { flags } })`. Set `personalization: true`
+ * only for visitors who consented; the provider shows these variants only when it has a `consent` option.
  */
 export async function serverBootstrap(
   o: ServerFlagsOptions,
