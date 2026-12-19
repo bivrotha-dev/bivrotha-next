@@ -1,6 +1,6 @@
 {
   "name": "@bivrotha/next",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Next.js bindings for the Bivrotha browser SDK: client provider with route tracking, server-side flags",
   "repository": {
     "type": "git",
