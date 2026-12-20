@@ -22,6 +22,9 @@
       "@bivrotha/sdk/svelte": [
         "../js/src/svelte/index.ts"
       ],
+      "@bivrotha/sdk/core": [
+        "../js/src/core/index.ts"
+      ],
       "@bivrotha/sdk/flags": [
         "../js/src/flags/index.ts"
       ],
@@ -30,8 +33,5 @@
       ]
     }
   },
-  "include": [
-    "src",
-    "test"
-  ]
+  "include": ["src", "test", "../js/test/register/node.d.ts"]
 }
