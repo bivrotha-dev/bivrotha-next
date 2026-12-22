@@ -30,7 +30,8 @@
     "typecheck": "tsc --noEmit -p .",
     "lint": "biome ci .",
     "test": "vitest run",
-    "build": "tsc -p tsconfig.build.json"
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build"
   },
   "peerDependencies": {
     "@bivrotha/react": ">=0.4.0 <1",
@@ -44,15 +45,15 @@
     }
   },
   "devDependencies": {
-    "@biomejs/biome": "catalog:",
-    "@bivrotha/react": "workspace:^",
-    "@bivrotha/sdk": "workspace:^",
+    "@biomejs/biome": "2.6.9",
+    "@bivrotha/react": "github:bivrotha-dev/bivrotha-react#68fa099f46cdac5e94d1bbb70cf77ac1cd0965ac",
+    "@bivrotha/sdk": "github:bivrotha-dev/bivrotha-js#a7ab9550e61d9948930019781117c8b268a07294",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "happy-dom": "catalog:",
-    "react": "catalog:",
-    "react-dom": "catalog:",
-    "typescript": "catalog:",
-    "vitest": "catalog:"
+    "happy-dom": "21.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }
