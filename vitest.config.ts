@@ -9,7 +9,6 @@ const alias = existsSync(sdk)
   ? [
       { find: /^@bivrotha\/sdk\/svelte$/, replacement: `${sdk}svelte/index.ts` },
       { find: /^@bivrotha\/sdk\/core$/, replacement: `${sdk}core/index.ts` },
-      { find: /^@bivrotha\/sdk\/flags$/, replacement: `${sdk}flags/index.ts` },
       { find: /^@bivrotha\/sdk$/, replacement: `${sdk}index.ts` },
       { find: /^@bivrotha\/react$/, replacement: react },
     ]

@@ -25,9 +25,6 @@
       "@bivrotha/sdk/core": [
         "../js/src/core/index.ts"
       ],
-      "@bivrotha/sdk/flags": [
-        "../js/src/flags/index.ts"
-      ],
       "@bivrotha/react": [
         "../react/src/index.ts"
       ]

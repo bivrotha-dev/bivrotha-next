@@ -2,6 +2,16 @@
 
 All notable changes to this SDK. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [semver](https://semver.org/) (see STABILITY.md).
 
+## [Unreleased]
+
+### Removed
+
+- **Breaking.** Feature flags and experiments are gone: the flag helpers of `@bivrotha/next/server`: `loadFlags`, `serverFlags`, `serverFlag`, `serverBootstrap` and `ServerFlagsOptions`. `anonymousIdFrom` and `consentFrom` stay.
+
+### Migration
+
+- Use a feature flag product (Lucida, or any OpenFeature provider) for flags and experiments.
+
 ## [0.5.0] - 2026-12-22
 
 The deprecation-notice period and the release-candidate week were waived for this pre-1.0 release; see Migration.
